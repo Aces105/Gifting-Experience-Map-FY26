@@ -1,0 +1,91 @@
+/* ─────────────────────────────────────────
+   Vibe Picker — horizontal scrollable mood selector
+───────────────────────────────────────── */
+
+.vibe-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--color-gray-2);
+  flex-shrink: 0;
+}
+
+.vibe-picker__label {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin: 0;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Scrollable row of vibe tiles */
+.vibe-picker__track {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px; /* prevent clipping box-shadow */
+}
+
+.vibe-picker__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual vibe tile */
+.vibe-picker__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-card);
+  border: 1px solid var(--color-gray-2);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  min-width: 72px;
+}
+
+.vibe-picker__tile:hover {
+  border-color: var(--color-teal);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.vibe-picker__tile--active {
+  background: rgba(60, 174, 163, 0.15);
+  border-color: var(--color-teal);
+  color: var(--text-primary);
+  box-shadow: 0 0 12px rgba(60, 174, 163, 0.2);
+  transform: translateY(-2px);
+}
+
+.vibe-picker__emoji {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.vibe-picker__name {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .vibe-picker {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-md);
+    gap: var(--space-sm);
+  }
+
+  .vibe-picker__track {
+    width: 100%;
+  }
+}

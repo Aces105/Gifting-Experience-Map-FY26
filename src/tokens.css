@@ -1,0 +1,62 @@
+/* ─────────────────────────────────────────
+   GIFT FINDER — Design Tokens
+   All brand colors and spacing live here.
+   Change a value once, it updates everywhere.
+───────────────────────────────────────── */
+
+:root {
+  /* Brand Colors */
+  --color-navy:       #173F5F;
+  --color-blue:       #20639B;
+  --color-teal:       #3CAEA3;
+  --color-yellow:     #F6D55C;
+  --color-coral:      #ED553B;
+
+  /* Grays */
+  --color-gray-1:     #4a4a4a;
+  --color-gray-2:     #3a3a3a;
+  --color-gray-3:     #222222;
+  --color-gray-4:     #1a1a1a;
+  --color-gray-5:     #0d0d0d;
+
+  /* Semantic — what each color is used for */
+  --bg-page:          var(--color-gray-5);
+  --bg-card:          var(--color-gray-4);
+  --bg-panel:         var(--color-gray-3);
+  --bg-header:        var(--color-gray-4);
+
+  --text-primary:     #ffffff;
+  --text-secondary:   #a0a0a0;
+  --text-muted:       #666666;
+
+  --accent-active:    var(--color-teal);
+  --accent-cta:       var(--color-coral);
+  --accent-selected:  var(--color-yellow);
+  --accent-link:      var(--color-blue);
+
+  /* Spacing */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   40px;
+  --space-2xl:  64px;
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-base:    'Inter', system-ui, sans-serif;
+  --text-sm:      0.875rem;
+  --text-md:      1rem;
+  --text-lg:      1.25rem;
+  --text-xl:      1.5rem;
+  --text-2xl:     2rem;
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-smooth: 300ms ease;
+}

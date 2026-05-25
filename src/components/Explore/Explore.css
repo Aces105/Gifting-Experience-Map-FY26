@@ -1,0 +1,83 @@
+/* ─────────────────────────────────────────
+   Explore — wrapper and top bar
+───────────────────────────────────────── */
+
+.explore {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+/* ── Top bar: vibe picker + view toggle ── */
+.explore__top {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--color-gray-2);
+  flex-shrink: 0;
+}
+
+/* The vibe picker takes up most of the top bar */
+.explore__top .vibe-picker {
+  flex: 1;
+  border-bottom: none;
+}
+
+/* View toggle sits on the right */
+.explore__view-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  border-left: 1px solid var(--color-gray-2);
+  flex-shrink: 0;
+}
+
+.explore__toggle-btn {
+  padding: var(--space-xs) var(--space-md);
+  background: transparent;
+  border: 1px solid var(--color-gray-2);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-family: var(--font-base);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.explore__toggle-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--color-gray-1);
+}
+
+.explore__toggle-btn--active {
+  background: var(--color-navy);
+  border-color: var(--color-teal);
+  color: var(--text-primary);
+}
+
+/* ── Content area ── */
+.explore__content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .explore {
+    height: auto;
+  }
+
+  .explore__top {
+    flex-direction: column;
+  }
+
+  .explore__view-toggle {
+    border-left: none;
+    border-top: 1px solid var(--color-gray-2);
+    justify-content: center;
+  }
+}

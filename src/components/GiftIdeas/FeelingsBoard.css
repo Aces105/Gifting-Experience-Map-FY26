@@ -1,0 +1,183 @@
+/* ─────────────────────────────────────────
+   Feelings Board — the emotional centrepiece
+───────────────────────────────────────── */
+
+.feelings-board {
+  padding: var(--space-2xl) 0;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--color-gray-3);
+  border-bottom: 1px solid var(--color-gray-3);
+}
+
+.feelings-board__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* ── Header ── */
+.feelings-board__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 560px;
+}
+
+.feelings-board__eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.feelings-board__title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.feelings-board__sub {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── Feelings grid ── */
+.feelings-board__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+/* Individual feeling tile */
+.feelings-board__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--color-gray-2);
+  border-top: 3px solid var(--feeling-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition-smooth);
+  color: var(--text-secondary);
+}
+
+.feelings-board__tile:hover {
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  color: var(--text-primary);
+}
+
+.feelings-board__tile--active {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--feeling-color);
+  box-shadow: 0 0 0 1px var(--feeling-color), 0 16px 40px rgba(0, 0, 0, 0.3);
+  color: var(--text-primary);
+  transform: translateY(-3px);
+}
+
+.feelings-board__tile-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.feelings-board__tile-label {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.feelings-board__tile-desc {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  margin: 0;
+  color: inherit;
+}
+
+/* Checkmark on active tile */
+.feelings-board__tile-check {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 24px;
+  height: 24px;
+  background: var(--feeling-color);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Active feeling hint bar */
+.feelings-board__active-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(60, 174, 163, 0.1);
+  border: 1px solid var(--color-teal);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.feelings-board__active-hint strong {
+  color: var(--color-teal);
+  text-transform: capitalize;
+}
+
+.feelings-board__clear {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-base);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.feelings-board__clear:hover {
+  color: var(--text-secondary);
+}
+
+/* Mobile — 2 columns */
+@media (max-width: 900px) {
+  .feelings-board__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .feelings-board__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .feelings-board__inner {
+    padding: 0 var(--space-md);
+  }
+  .feelings-board__tile {
+    padding: var(--space-lg) var(--space-md);
+  }
+}

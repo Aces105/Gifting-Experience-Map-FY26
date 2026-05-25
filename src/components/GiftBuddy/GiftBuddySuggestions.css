@@ -1,0 +1,42 @@
+/* ─────────────────────────────────────────
+   Gift Buddy — quick suggestion chips
+───────────────────────────────────────── */
+
+.buddy-suggestions {
+  padding: 0 var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.buddy-suggestions__label {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.buddy-suggestions__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.buddy-suggestions__chip {
+  padding: var(--space-xs) var(--space-md);
+  background: transparent;
+  border: 1px solid var(--color-gray-1);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-family: var(--font-base);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.buddy-suggestions__chip:hover {
+  border-color: var(--color-teal);
+  color: var(--text-primary);
+  background: rgba(60, 174, 163, 0.08);
+}

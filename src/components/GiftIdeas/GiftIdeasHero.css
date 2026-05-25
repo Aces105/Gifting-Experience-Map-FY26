@@ -1,0 +1,170 @@
+/* ─────────────────────────────────────────
+   Gift Ideas Hero
+───────────────────────────────────────── */
+
+.gi-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Radial gradient background — deep navy to near-black */
+.gi-hero__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(23, 63, 95, 0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 30%, rgba(32, 99, 155, 0.3) 0%, transparent 60%),
+    var(--bg-page);
+  z-index: 0;
+}
+
+.gi-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: var(--space-2xl) 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+/* ── Text ── */
+.gi-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.gi-hero__eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.gi-hero__headline {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.gi-hero__headline-accent {
+  color: var(--color-teal);
+}
+
+.gi-hero__sub {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 460px;
+}
+
+/* ── Entry paths ── */
+.gi-hero__paths {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.gi-hero__path {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: all var(--transition-smooth);
+  cursor: pointer;
+  border-left: 3px solid var(--path-color);
+}
+
+.gi-hero__path:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
+  border-left-width: 4px;
+}
+
+.gi-hero__path-emoji {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  width: 44px;
+  text-align: center;
+}
+
+.gi-hero__path-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gi-hero__path-title {
+  font-size: var(--text-md);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.gi-hero__path-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.gi-hero__path-arrow {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  transition: transform var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.gi-hero__path:hover .gi-hero__path-arrow {
+  transform: translateX(4px);
+  color: var(--text-secondary);
+}
+
+/* Gift finder CTA */
+.gi-hero__finder-cta {
+  margin-top: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-coral);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-base);
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.gi-hero__finder-cta:hover {
+  background: #d4432a;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(237, 85, 59, 0.3);
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .gi-hero__inner {
+    grid-template-columns: 1fr;
+    padding: var(--space-xl) var(--space-lg);
+    min-height: auto;
+    gap: var(--space-xl);
+  }
+  .gi-hero {
+    min-height: auto;
+    padding: var(--space-xl) 0;
+  }
+}

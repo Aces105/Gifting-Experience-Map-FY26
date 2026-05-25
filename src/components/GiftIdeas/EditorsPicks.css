@@ -1,0 +1,186 @@
+/* ─────────────────────────────────────────
+   Editor's Picks
+───────────────────────────────────────── */
+
+.editors-picks {
+  padding: var(--space-2xl) 0;
+  background: var(--bg-page);
+  border-top: 1px solid var(--color-gray-3);
+  border-bottom: 1px solid var(--color-gray-3);
+}
+
+.editors-picks__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* ── Header ── */
+.editors-picks__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.editors-picks__eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.editors-picks__title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.editors-picks__sub {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+}
+
+/* ── Grid ── */
+.editors-picks__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+/* ── Card ── */
+.editors-picks__card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--color-gray-2);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.editors-picks__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gray-1);
+}
+
+/* ── Image ── */
+.editors-picks__image-wrap {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+}
+
+.editors-picks__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+}
+
+.editors-picks__card:hover .editors-picks__image {
+  transform: scale(1.03);
+}
+
+.editors-picks__tag {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  padding: 4px var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: white;
+}
+
+.editors-picks__save {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.editors-picks__save:hover     { color: var(--text-primary); }
+.editors-picks__save--saved    { color: var(--color-coral);  }
+
+/* ── Body ── */
+.editors-picks__body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.editors-picks__name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.editors-picks__price {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Editorial quote */
+.editors-picks__quote {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  font-style: italic;
+  border-left: 2px solid var(--color-teal);
+  padding-left: var(--space-md);
+  margin: var(--space-sm) 0 0;
+  flex: 1;
+}
+
+.editors-picks__editor {
+  font-size: 0.75rem;
+  color: var(--color-teal);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.editors-picks__cta {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-coral);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-base);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.editors-picks__cta:hover      { background: #d4432a; }
+.editors-picks__cta--added     { background: var(--color-teal); }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .editors-picks__grid { grid-template-columns: 1fr; }
+}

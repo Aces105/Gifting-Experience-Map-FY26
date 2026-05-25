@@ -1,0 +1,82 @@
+/* ─────────────────────────────────────────
+   Results Panel — Right side of Living Canvas
+───────────────────────────────────────── */
+
+.results-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: var(--space-xl) var(--space-lg);
+  gap: var(--space-lg);
+}
+
+/* ── Summary bar ── */
+.results-panel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+.results-panel__summary {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin: 0;
+  font-style: italic;
+  transition: all var(--transition-smooth);
+}
+
+.results-panel__summary--hint {
+  color: var(--text-muted);
+}
+
+.results-panel__count {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Gift Grid ── */
+.results-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  /* Cards animate in as filters change */
+  animation: fadeIn var(--transition-smooth) ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0.6; transform: translateY(6px); }
+  to   { opacity: 1;   transform: translateY(0);   }
+}
+
+/* ── Empty state ── */
+.results-panel__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  color: var(--text-muted);
+  text-align: center;
+  padding: var(--space-2xl);
+}
+
+.results-panel__empty-icon {
+  font-size: 3rem;
+  opacity: 0.4;
+}
+
+.results-panel__empty p {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.results-panel__empty-hint {
+  font-size: var(--text-sm) !important;
+  color: var(--text-muted);
+}

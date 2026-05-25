@@ -1,0 +1,90 @@
+/* ─────────────────────────────────────────
+   Gift Collection — horizontal carousel
+───────────────────────────────────────── */
+
+.gift-collection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ── Header ── */
+.gift-collection__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.gift-collection__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.gift-collection__emoji {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.gift-collection__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.gift-collection__subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin: 4px 0 0;
+}
+
+/* ── Arrow buttons ── */
+.gift-collection__arrows {
+  display: flex;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.gift-collection__arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--color-gray-2);
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.gift-collection__arrow:hover {
+  background: var(--bg-panel);
+  border-color: var(--color-teal);
+  color: var(--text-primary);
+}
+
+/* ── Scrollable track ── */
+.gift-collection__track {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: var(--space-sm);
+  scroll-snap-type: x mandatory;
+}
+
+.gift-collection__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gift-collection__item {
+  flex-shrink: 0;
+  width: 230px;
+  scroll-snap-align: start;
+}

@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gifting Customer Journey Map</title>
+  <style>
+    :root {
+      --col-width: 580px;
+      --color-bg-primary:     #0D1117;
+      --color-bg-secondary:   #161B22;
+      --color-bg-tertiary:    #21262D;
+      --color-bg-elevated:    #2A313C;
+      --color-bg-hover:       #30363D;
+      --color-border-default: #21262D;
+      --color-border-strong:  #30363D;
+      --color-text-primary:   #E6EDF3;
+      --color-text-secondary: #C9D1D9;
+      --color-text-tertiary:  #8B949E;
+      --color-text-disabled:  #6E7681;
+      --color-focus:          #7C5CFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* TYPOGRAPHY */
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-text-primary);
+      background: var(--color-bg-primary);
+      padding: 32px 100px 48px;
+      min-width: 1700px;
+    }
+    h1, .h1 { font-size: 64px; font-weight: 500; line-height: 1.15; letter-spacing: -1px;   color: var(--color-text-primary); }
+    h2, .h2 { font-size: 48px; font-weight: 700; line-height: 1.2;  letter-spacing: -0.5px; color: var(--color-text-primary); }
+    h3, .h3 { font-size: 32px; font-weight: 700; line-height: 1.3;                          color: var(--color-text-primary); }
+    h4, .h4 { font-size: 16px; font-weight: 600; line-height: 1.4;                          color: var(--color-text-primary); }
+    p, .body { font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--color-text-secondary); }
+
+    /* BUTTON SYSTEM */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover  { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    /* Primary — filled accent colour */
+    .btn-primary {
+      background: var(--accent, #7C5CFF);
+      color: #fff;
+      border: 2px solid transparent;
+    }
+    .btn-primary:hover { filter: brightness(1.15); }
+
+    /* Secondary — elevated surface */
+    .btn-secondary {
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-secondary);
+      border: 2px solid var(--color-border-strong);
+    }
+    .btn-secondary:hover { background: var(--color-bg-hover); filter: none; }
+
+    /* Tertiary — ghost outline */
+    .btn-tertiary {
+      background: transparent;
+      color: var(--color-text-tertiary);
+      border: 2px solid var(--color-border-strong);
+    }
+    .btn-tertiary:hover { background: rgba(239,68,68,0.12); color: #ef4444; border-color: #ef4444; filter: none; }
+
+    /* PAGE HEADER */
+    .page-header {
+      margin: 0 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .page-header-text h1  { margin-bottom: 4px; }
+    .page-header-text p   { font-size: 20px; color: var(--color-text-tertiary); }
+
+    /* Editable page fields in edit mode */
+    .edit-mode [data-page-edit] {
+      outline: 2px dashed rgba(124,92,255,0.4);
+      border-radius: 5px;
+      padding: 2px 6px;
+      cursor: text;
+    }
+    .edit-mode [data-page-edit]:focus {
+      outline: 2px solid var(--color-focus);
+      background: var(--color-bg-elevated);
+    }
+
+    /* EDIT BANNER */
+    .edit-banner {
+      display: none;
+      margin: 0 0 16px;
+      background: rgba(124,92,255,0.1);
+      border: 1px solid rgba(124,92,255,0.3);
+      border-radius: 8px;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #7C5CFF;
+      text-align: center;
+    }
+    .edit-mode .edit-banner { display: block; }
+
+    /* FLOW LINE */
+    .flow-line-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--color-bg-primary);
+      border-bottom: 1px solid var(--color-border-default);
+      /* Break out of body padding so background spans full viewport width */
+      width: calc(100% + 200px);
+      margin-left: -100px;
+      padding: 14px 100px 32px;
+    }
+    .flow-line        { display: flex; align-items: flex-start; }
+    .flow-dot-wrap    {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .flow-dot-wrap:hover .flow-dot { transform: scale(1.35); }
+    .flow-dot  { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; transition: transform 0.15s; }
+    .flow-label {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .flow-seg  { flex: 1; height: 2px; margin-top: 5.5px; }
+
+    /* SCROLLABLE CAROUSEL WRAPPER */
+    .journey-wrapper {
+      overflow-x: auto;
+      padding: 24px 0 0;
+      scroll-snap-type: x proximity;
+    }
+
+    /* GRID */
+    .journey-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 18px;
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    /* COLUMN */
+    .column {
+      flex: 0 0 var(--col-width);
+      width: var(--col-width);
+      background: var(--color-bg-secondary);
+      border-radius: 18px;
+      border: 1px solid var(--color-border-default);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      min-height: 840px;
+      position: relative;
+      scroll-snap-align: start;
+    }
+
+    /* Accent top bar */
+    .column-header {
+      padding: 22px 20px 16px;
+      position: relative;
+      border-radius: 18px 18px 0 0;
+      border-bottom: 1px solid var(--color-border-default);
+    }
+    .column-header::before {
+      content: '';
+      display: block;
+      height: 5px;
+      border-radius: 4px;
+      background: var(--accent, #7C5CFF);
+      margin-bottom: 16px;
+    }
+
+    .stage-label {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent, #7C5CFF);
+      margin-bottom: 4px;
+    }
+    /* Column title row: title + info icon inline */
+    .col-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .col-title {
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--color-text-primary);
+      min-width: 20px;
+      flex: 1 1 auto;
+    }
+    .col-info-btn {
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--color-text-disabled);
+      padding: 3px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s, background 0.15s;
+      align-self: flex-end;
+      margin-bottom: 4px;
+    }
+    .col-info-btn:hover {
+      color: var(--color-text-secondary);
+      background: var(--color-bg-hover);
+    }
+
+    /* Editable column fields in edit mode */
+    .edit-mode .col-editable {
+      outline: 2px dashed rgba(255,255,255,0.15);
+      border-radius: 4px;
+      padding: 1px 4px;
+      cursor: text;
+    }
+    .edit-mode .col-editable:focus {
+      outline: 2px solid var(--accent, #7C5CFF);
+      background: var(--color-bg-elevated);
+    }
+
+    /* Delete column button (edit mode only) */
+    .btn-delete-col {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(239,68,68,0.50);
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      color: #fff4;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .btn-delete-col:hover { background: #ef4444; color: #fff; }
+    .edit-mode .btn-delete-col { display: flex; }
+
+    /* UNIFIED CONTENT AREA (images + cards in creation order) */
+    .column-content {
+      padding: 16px 20px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Individual image container */
+    .img-item {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      animation: slideIn 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    /* Empty / placeholder state */
+    .img-item-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--color-bg-tertiary);
+      border: 2px dashed var(--color-border-strong);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--color-text-tertiary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .img-item-placeholder:hover { background: var(--color-bg-elevated); border-color: var(--color-text-tertiary); }
+    .img-item-placeholder svg   { opacity: 0.45; }
+
+    /* Filled state */
+    .img-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* Delete button overlaid on image */
+    .img-item-delete {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.65);
+      border: none;
+      cursor: pointer;
+      font-size: 11px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.15s, background 0.15s;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+    .img-item-delete:hover              { background: #ef4444; }
+    .edit-mode .img-item-delete         { opacity: 0.65; }
+    .edit-mode .img-item:hover .img-item-delete { opacity: 1; }
+
+    /* EMPTY STATE */
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      color: var(--color-text-disabled);
+      font-size: 14px;
+      text-align: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--color-bg-tertiary);
+      border-radius: 12px;
+      padding: 14px 14px 10px;
+      border: 1px solid var(--color-border-strong);
+      border: 1px solid var(--border, #6366F1);
+      position: relative;
+      animation: slideIn 0.2s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card heading row: icon + text input side by side */
+    .card-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--color-border-default);
+      padding-bottom: 8px;
+      padding-right: 22px;
+      margin-bottom: 8px;
+    }
+
+    /* Card H3 heading */
+    .card-heading {
+      flex: 1;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      line-height: 1.3;
+      outline: none;
+      padding: 0;
+      min-width: 0;
+    }
+    .card-heading::placeholder { color: var(--color-text-disabled); font-weight: 500; }
+
+    /* Icon picker button */
+    .card-icon-wrap { position: relative; flex-shrink: 0; }
+    .card-icon-btn {
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background 0.15s;
+      line-height: 1;
+    }
+    .card-icon-btn:hover { background: var(--color-bg-hover); }
+
+    /* Icon picker dropdown */
+    .icon-picker {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      background: var(--color-bg-elevated);
+      border: 1px solid var(--color-border-strong);
+      border-radius: 10px;
+      padding: 6px;
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      z-index: 200;
+      width: 136px;
+    }
+    .icon-picker.open { display: grid; }
+    .icon-opt {
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.1s;
+      padding: 0;
+      line-height: 1;
+    }
+    .icon-opt:hover { background: var(--color-bg-hover); }
+
+    /* Card body copy */
+    .card-body-text {
+      width: 100%;
+      background: transparent;
+      border: none;
+      resize: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      outline: none;
+      min-height: 56px;
+    }
+    .card-body-text::placeholder { color: var(--color-text-disabled); }
+
+    /* Card delete button */
+    .card-delete {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--color-bg-hover);
+      border: none;
+      cursor: pointer;
+      font-size: 10px;
+      color: var(--color-text-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .edit-mode .card-delete { opacity: 0.7; }
+    .card-delete:hover      { opacity: 1 !important; background: rgba(239,68,68,0.2); color: #ef4444; }
+
+    /* Card inputs — locked in preview, interactive in edit */
+    .card-heading, .card-body-text { pointer-events: none; user-select: none; cursor: default; }
+    .edit-mode .card-heading, .edit-mode .card-body-text { pointer-events: auto; user-select: auto; cursor: text; }
+    .card-icon-btn { pointer-events: none; }
+    .edit-mode .card-icon-btn { pointer-events: auto; cursor: pointer; }
+
+    /* DRAG & DROP REORDER */
+    .edit-mode .card,
+    .edit-mode .img-item      { cursor: grab; }
+    .edit-mode .card:active,
+    .edit-mode .img-item:active { cursor: grabbing; }
+    .card.dragging,
+    .img-item.dragging        { opacity: 0.3; outline: 2px dashed var(--accent, #7C5CFF); outline-offset: 2px; }
+    .drag-over-top            { box-shadow: 0 -3px 0 0 var(--accent, #7C5CFF); border-radius: 12px; }
+    .drag-over-bot            { box-shadow: 0 3px 0 0 var(--accent, #7C5CFF); border-radius: 12px; }
+
+    /* RESEARCH INSIGHTS PANEL */
+    .research-panel {
+      margin: 0 20px 12px;
+      padding: 14px 16px;
+      background: rgba(124,92,255,0.06);
+      border: 1px solid rgba(124,92,255,0.18);
+      border-radius: 12px;
+    }
+    .research-panel-heading {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent, #7C5CFF);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .research-stat {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .research-stat:last-child { border-bottom: none; padding-bottom: 0; }
+    .research-stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent, #7C5CFF);
+      line-height: 1.15;
+      min-width: 52px;
+      flex-shrink: 0;
+    }
+    .research-stat-text {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      padding-top: 3px;
+    }
+
+    /* COLUMN FOOTER — hidden in preview, shown in edit */
+    .column-footer {
+      padding: 10px 20px 20px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid var(--color-border-default);
+    }
+    .edit-mode .column-footer { display: flex; }
+    .footer-row {
+      display: flex;
+      gap: 8px;
+    }
+    .footer-row .btn { flex: 1; }
+    .btn-add-row     { width: 100%; font-size: 14px; padding: 10px; }
+
+    /* ADD COLUMN BUTTON (edit mode only) */
+    .add-col-btn {
+      display: none;
+      flex: 0 0 160px;
+      min-width: 160px;
+      min-height: 840px;
+      border: 2px dashed var(--color-border-strong);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.02);
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--color-text-disabled);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .add-col-btn:hover { background: rgba(124,92,255,0.06); border-color: #7C5CFF; color: #7C5CFF; }
+    .add-col-btn svg   { opacity: 0.45; transition: opacity 0.15s; }
+    .add-col-btn:hover svg { opacity: 1; }
+    .edit-mode .add-col-btn { display: flex; }
+
+    /* LOGIN MODAL */
+    .login-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      backdrop-filter: blur(8px);
+    }
+    .login-modal.show { display: flex; }
+    .login-box {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-strong);
+      border-radius: 18px;
+      padding: 36px;
+      width: 360px;
+      box-shadow: 0 16px 64px rgba(0,0,0,0.6);
+    }
+    .login-box h3   { font-size: 20px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 6px; }
+    .login-box > p  { font-size: 14px; color: var(--color-text-tertiary); margin-bottom: 24px; }
+    .login-field    { margin-bottom: 14px; }
+    .login-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      margin-bottom: 5px;
+    }
+    .login-field input {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--color-bg-tertiary);
+      border: 2px solid var(--color-border-strong);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--color-text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .login-field input::placeholder { color: var(--color-text-disabled); }
+    .login-field input:focus { border-color: var(--color-focus); }
+    .login-error {
+      font-size: 13px;
+      color: #ef4444;
+      font-weight: 500;
+      min-height: 18px;
+      margin-bottom: 16px;
+    }
+    .login-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+    /* SAVE INDICATOR */
+    .save-indicator {
+      font-size: 12px;
+      font-weight: 600;
+      color: #22C55E;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .save-indicator.show { opacity: 1; }
+
+    /* INFO MODAL */
+    .info-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      backdrop-filter: blur(6px);
+    }
+    .info-modal.show { display: flex; }
+    .info-box {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-strong);
+      border-radius: 16px;
+      padding: 28px;
+      width: 420px;
+      max-width: 90vw;
+      box-shadow: 0 16px 64px rgba(0,0,0,0.6);
+    }
+    .info-box-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .info-box-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+    .info-close-btn {
+      background: var(--color-bg-hover);
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--color-text-tertiary);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .info-close-btn:hover { background: #ef4444; color: #fff; }
+    .info-box-subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #7C5CFF;
+      margin-bottom: 14px;
+    }
+    .info-box-body {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .info-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .info-bullets li {
+      font-size: 14px;
+      color: var(--color-text-tertiary);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .info-bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--color-focus);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1 data-page-edit contenteditable="false">Gifting: Customer Journey Map</h1>
+      <p data-page-edit contenteditable="false">Track every touchpoint from first impression to loyal advocate</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="save-indicator" id="save-indicator">&#10003; Saved</span>
+      <button class="btn btn-tertiary" onclick="resetAllData()">Reset All</button>
+      <button class="btn btn-primary" id="edit-btn" onclick="toggleEditMode()" style="min-width:110px;">&#9998; Edit</button>
+    </div>
+  </div>
+
+  <!-- EDIT BANNER -->
+  <div class="edit-banner">&#9998; Edit mode &mdash; click any heading to rename &bull; use ✕ buttons to delete &bull; drag columns coming soon</div>
+
+  <!-- FLOW LINE -->
+  <div class="flow-line-wrap">
+    <div class="flow-line" id="flow-line"></div>
+  </div>
+
+  <!-- SCROLLABLE JOURNEY -->
+  <div class="journey-wrapper">
+    <div class="journey-grid" id="journey-grid">
+
+      <!-- Columns injected by JS -->
+
+      <!-- Add Column (edit mode only) -->
+      <button class="add-col-btn" onclick="addNewColumn()">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="9"/>
+          <line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Add Column
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Hidden file input for image uploads -->
+  <input type="file" id="file-input" accept="image/*" style="display:none" />
+
+  <!-- INFO MODAL -->
+  <div class="info-modal" id="info-modal">
+    <div class="info-box">
+      <div class="info-box-header">
+        <span class="info-box-title" id="info-modal-title">Stage</span>
+        <button class="info-close-btn" onclick="closeInfoModal()">&#10005;</button>
+      </div>
+      <div class="info-box-subtitle" id="info-modal-subtitle"></div>
+      <p class="info-box-body" id="info-modal-body"></p>
+      <ul class="info-bullets" id="info-modal-bullets"></ul>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="login-modal" id="login-modal">
+    <div class="login-box">
+      <h3>Edit Mode</h3>
+      <p>Enter your credentials to unlock editing.</p>
+      <div class="login-field">
+        <label for="login-user">Username</label>
+        <input type="text" id="login-user" placeholder="Username" autocomplete="off" />
+      </div>
+      <div class="login-field">
+        <label for="login-pass">Password</label>
+        <input type="password" id="login-pass" placeholder="Password" />
+      </div>
+      <div class="login-error" id="login-error"></div>
+      <div class="login-actions">
+        <button class="btn btn-tertiary" onclick="closeLoginModal()">Cancel</button>
+        <button class="btn btn-primary" style="--accent:#3b82f6" onclick="handleLogin()">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ────────────────────────────────
+       DATA & CONSTANTS
+    ──────────────────────────────── */
+    const STORAGE_KEY   = 'cjm-state-v2';
+    let isEditMode      = false;
+    let isAuthenticated = false;
+    let colCounter      = 0;
+
+    const ICONS = ['📝','💡','⚠️','✅','🎯','❤️','👁️','💬','🚀','📊','⭐','🔔'];
+
+    const INITIAL = [
+      { name: 'Awareness',           stage: '01' },
+      { name: 'Consideration',       stage: '02' },
+      { name: 'Decision', stage: '03' },
+      { name: 'Retention',           stage: '04' },
+      { name: 'Advocacy',            stage: '05' },
+    ];
+
+    const PALETTE = [
+      { accent: '#7C5CFF', border: '#6366F1' },
+      { accent: '#3B82F6', border: '#60A5FA' },
+      { accent: '#14B8A6', border: '#2DD4BF' },
+      { accent: '#22C55E', border: '#4ADE80' },
+      { accent: '#F59E0B', border: '#FCD34D' },
+      { accent: '#FB7185', border: '#FDA4AF' },
+      { accent: '#06B6D4', border: '#22D3EE' },
+      { accent: '#F472B6', border: '#F9A8D4' },
+    ];
+
+    const RESEARCH_DATA = {
+      'Awareness': [
+        { num: '71%',  text: 'of gift shoppers begin discovery on social media or search before knowing what they want' },
+        { num: '3.2×', text: 'higher click-through rate for personalized gift ads vs. generic product ads' },
+        { num: '64%',  text: 'of shoppers cannot articulate the gift they want before they start browsing' },
+      ],
+      'Consideration': [
+        { num: '78%',  text: 'of gift shoppers compare 3 or more options before making a decision' },
+        { num: '4–6',  text: 'days is the average consideration window for a gifting purchase' },
+        { num: '52%',  text: 'abandon consideration when pricing or shipping costs are unclear upfront' },
+      ],
+      'Decision': [
+        { num: '68%',  text: 'of gift purchases are completed within 48 hours of a key date or deadline' },
+        { num: '43%',  text: 'higher checkout conversion when free shipping is offered to gift buyers' },
+        { num: '72%',  text: 'average cart abandonment rate across the gifting category' },
+      ],
+      'Retention': [
+        { num: '2.5×', text: 'more revenue generated by returning gift buyers vs. first-time buyers' },
+        { num: '38%',  text: 'lift in repeat purchases from personalized post-gift follow-up emails' },
+        { num: '61%',  text: 'of gift recipients share their experience publicly, extending brand reach' },
+      ],
+      'Advocacy': [
+        { num: '83%',  text: 'of satisfied recipients recommend the brand or platform to someone they know' },
+        { num: '37%',  text: 'higher lifetime value for customers acquired through a referral program' },
+        { num: '52',   text: 'average NPS for gift-focused brands, compared to 31 for general retail' },
+      ],
+    };
+
+    const STAGE_DEFINITIONS = {
+      'Awareness': {
+        subtitle: 'First contact with your brand or product',
+        body: 'Users encounter your brand for the first time — through search, social, or word-of-mouth. NN/g research shows first impressions form in under 50 ms. Clarity and hierarchy must be immediate.',
+        bullets: ['Lead with value, not features', 'Ensure brand consistency across all entry points', 'Design for fragmented attention — assume low commitment'],
+      },
+      'Consideration': {
+        subtitle: 'Evaluating options and comparing alternatives',
+        body: 'Users are actively researching and weighing trade-offs. NN/g studies show people scan, not read — content must be structured so the right information surfaces at a glance.',
+        bullets: ['Reduce cognitive load with progressive disclosure', 'Surface social proof close to comparison moments', 'Make differences between options easy to compare'],
+      },
+      'Decision': {
+        subtitle: 'The moment of commitment or purchase',
+        body: 'Users move from intent to action. Baymard Institute data shows 70%+ cart abandonment — every extra step or moment of uncertainty chips away at conversion.',
+        bullets: ['Remove unnecessary form fields', 'Show total cost (shipping included) early', 'Add reassurance signals: returns policy, security badges'],
+      },
+      'Retention': {
+        subtitle: 'Sustaining engagement after the first purchase',
+        body: 'Acquired customers need compelling reasons to return. NN/g research on loyalty shows emotional connection and personalisation outperform discounts as long-term retention drivers.',
+        bullets: ['Personalise post-purchase communication', 'Design a smooth onboarding or follow-up flow', 'Use habit-forming patterns: reminders, milestones, progress'],
+      },
+      'Advocacy': {
+        subtitle: 'Turning loyal customers into brand champions',
+        body: 'Satisfied customers actively refer and recommend. NN/g notes peer recommendations carry far greater trust than brand advertising — the goal is to make sharing effortless and rewarding.',
+        bullets: ['Reduce friction in referral and sharing flows', 'Acknowledge and reward advocates visibly', 'Make it easy to share a specific experience, not just the brand'],
+      },
+      '_default': {
+        subtitle: 'Journey stage',
+        body: 'This stage represents a distinct phase in the customer experience. Each stage has unique user needs, mental models, and design challenges worth mapping carefully.',
+        bullets: ['Identify the primary user goal at this stage', 'Map key touchpoints and friction points', 'Align design decisions with user expectations and context'],
+      },
+    };
+
+    /* ────────────────────────────────
+       BOOT
+    ──────────────────────────────── */
+    document.addEventListener('DOMContentLoaded', () => {
+      const loaded = loadState();
+      if (!loaded) INITIAL.forEach((c, i) => buildColumn(c.name, c.stage, i));
+      refreshFlowLine();
+      refreshColWidth();
+      window.addEventListener('resize', refreshColWidth);
+      document.addEventListener('input', debouncedSave);
+
+      /* Close icon pickers when clicking outside */
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.card-icon-wrap')) {
+          document.querySelectorAll('.icon-picker.open').forEach(p => p.classList.remove('open'));
+        }
+      });
+
+      /* Submit login on Enter in password field */
+      document.getElementById('login-pass').addEventListener('keydown', e => {
+        if (e.key === 'Enter') handleLogin();
+      });
+
+      /* Close info modal when clicking backdrop */
+      document.getElementById('info-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeInfoModal();
+      });
+
+      /* Close info modal with Escape key */
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeInfoModal();
+      });
+    });
+
+    /* ────────────────────────────────
+       BUILD COLUMN
+    ──────────────────────────────── */
+    function buildColumn(name, stageLabel, colorIdx) {
+      const grid   = document.getElementById('journey-grid');
+      const addBtn = grid.querySelector('.add-col-btn');
+      const color  = PALETTE[colorIdx % PALETTE.length];
+      const uid    = 'c' + (++colCounter);
+
+      const col = document.createElement('div');
+      col.className        = 'column';
+      col.dataset.uid      = uid;
+      col.dataset.colorIdx = colorIdx;
+      col.style.setProperty('--accent', color.accent);
+      col.style.setProperty('--border', color.border);
+
+      const researchStats = RESEARCH_DATA[name] || [];
+      const researchHtml = researchStats.length ? `
+        <div class="research-panel">
+          <div class="research-panel-heading">&#128202; Research &amp; Data</div>
+          ${researchStats.map(s => `
+            <div class="research-stat">
+              <span class="research-stat-num">${s.num}</span>
+              <span class="research-stat-text">${s.text}</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      col.innerHTML = `
+        <div class="column-header">
+          <button class="btn-delete-col" title="Delete column" onclick="deleteColumn(this)">&#10005;</button>
+          <span class="stage-label col-editable" contenteditable="false">${escHtml(stageLabel)}</span>
+          <div class="col-title-row">
+            <span class="col-title col-editable" contenteditable="false">${escHtml(name)}</span>
+            <button class="col-info-btn" type="button" onclick="openInfoModal(this)" title="NN/g guidelines for this stage">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="8.5" stroke-width="3.5"/>
+                <line x1="12" y1="12" x2="12" y2="16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        ${researchHtml}
+
+        <div class="column-content">
+          <div class="empty-state">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            Click &#xFF0B; Add Row below
+          </div>
+        </div>
+
+        <div class="column-footer">
+          <div class="footer-row">
+            <button class="btn btn-secondary" onclick="addImageContainer(this)">
+              &#128247; Add Image
+            </button>
+            <button class="btn btn-tertiary" onclick="clearCol(this)">
+              Clear All
+            </button>
+          </div>
+          <button class="btn btn-secondary btn-add-row" onclick="addCard(this)">&#xFF0B; Row</button>
+        </div>
+      `;
+
+      col.querySelectorAll('.col-editable').forEach(el => {
+        el.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+      });
+
+      grid.insertBefore(col, addBtn);
+      refreshFlowLine();
+      return col;
+    }
+
+    /* ────────────────────────────────
+       ADD / DELETE COLUMN
+    ──────────────────────────────── */
+    function addNewColumn() {
+      const existing = document.querySelectorAll('#journey-grid .column').length;
+      const num      = String(existing + 1).padStart(2, '0');
+      const col      = buildColumn('New Stage', num, existing);
+
+      col.querySelectorAll('.col-editable').forEach(el => {
+        el.contentEditable = isEditMode ? 'true' : 'false';
+      });
+
+      const wrapper = document.querySelector('.journey-wrapper');
+      wrapper.scrollTo({ left: wrapper.scrollWidth, behavior: 'smooth' });
+      saveState();
+    }
+
+    function deleteColumn(btn) {
+      if (!confirm('Delete this column and all its content?')) return;
+      btn.closest('.column').remove();
+      refreshFlowLine();
+      refreshColWidth();
+      saveState();
+    }
+
+    /* ────────────────────────────────
+       CARDS
+    ──────────────────────────────── */
+    function appendCard(container, headingVal = '', bodyVal = '', iconVal = '📝') {
+      const emptyEl = container.querySelector('.empty-state');
+      if (emptyEl) emptyEl.style.display = 'none';
+
+      const iconOptions = ICONS.map(ic =>
+        `<button class="icon-opt" onclick="selectIcon(this,'${ic}')">${ic}</button>`
+      ).join('');
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <button class="card-delete" onclick="deleteCard(this)">&#10005;</button>
+        <div class="card-heading-row">
+          <div class="card-icon-wrap">
+            <button class="card-icon-btn" onclick="toggleIconPicker(this)" title="Change icon">${iconVal}</button>
+            <div class="icon-picker">${iconOptions}</div>
+          </div>
+          <input class="card-heading" type="text" placeholder="Row heading&#8230;" />
+        </div>
+        <textarea class="card-body-text" placeholder="Add notes or body copy here&#8230;" rows="3"></textarea>
+      `;
+
+      card.querySelector('.card-heading').value = headingVal;
+      const ta = card.querySelector('.card-body-text');
+      ta.value = bodyVal;
+      ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+      if (bodyVal) setTimeout(() => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }, 10);
+
+      makeDraggable(card);
+      container.appendChild(card);
+      return card;
+    }
+
+    function addCard(btn) {
+      const container = btn.closest('.column').querySelector('.column-content');
+      const card = appendCard(container);
+      card.querySelector('.card-heading').focus();
+      saveState();
+    }
+
+    function deleteCard(btn) {
+      const card      = btn.closest('.card');
+      const container = card.closest('.column-content');
+      card.remove();
+      checkEmpty(container);
+      saveState();
+    }
+
+    function clearCol(btn) {
+      if (!confirm('Remove all rows and images from this column?')) return;
+      const container = btn.closest('.column').querySelector('.column-content');
+      container.querySelectorAll('.card, .img-item').forEach(el => el.remove());
+      checkEmpty(container);
+      saveState();
+    }
+
+    function checkEmpty(container) {
+      const emptyEl = container.querySelector('.empty-state');
+      if (!emptyEl) return;
+      const hasContent = container.querySelector('.card, .img-item');
+      emptyEl.style.display = hasContent ? 'none' : '';
+    }
+
+    /* ────────────────────────────────
+       ICON PICKER
+    ──────────────────────────────── */
+    function toggleIconPicker(btn) {
+      const picker = btn.nextElementSibling;
+      const isOpen = picker.classList.contains('open');
+      document.querySelectorAll('.icon-picker.open').forEach(p => p.classList.remove('open'));
+      if (!isOpen) picker.classList.add('open');
+    }
+
+    function selectIcon(btn, icon) {
+      const picker  = btn.closest('.icon-picker');
+      const iconBtn = picker.previousElementSibling;
+      iconBtn.textContent = icon;
+      picker.classList.remove('open');
+      saveState();
+    }
+
+    /* ────────────────────────────────
+       DRAG & DROP REORDER
+    ──────────────────────────────── */
+    let _dragEl = null;
+
+    function clearDragClasses() {
+      document.querySelectorAll('.drag-over-top, .drag-over-bot').forEach(el => {
+        el.classList.remove('drag-over-top', 'drag-over-bot');
+      });
+    }
+
+    function makeDraggable(el) {
+      el.setAttribute('draggable', 'true');
+
+      el.addEventListener('dragstart', e => {
+        if (!isEditMode) { e.preventDefault(); return; }
+        _dragEl = el;
+        setTimeout(() => el.classList.add('dragging'), 0);
+        e.dataTransfer.effectAllowed = 'move';
+      });
+
+      el.addEventListener('dragend', () => {
+        el.classList.remove('dragging');
+        clearDragClasses();
+        _dragEl = null;
+        saveState();
+      });
+
+      el.addEventListener('dragover', e => {
+        if (!isEditMode || !_dragEl || _dragEl === el) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        clearDragClasses();
+        const rect = el.getBoundingClientRect();
+        el.classList.add(e.clientY < rect.top + rect.height / 2 ? 'drag-over-top' : 'drag-over-bot');
+      });
+
+      el.addEventListener('dragleave', () => {
+        el.classList.remove('drag-over-top', 'drag-over-bot');
+      });
+
+      el.addEventListener('drop', e => {
+        if (!isEditMode || !_dragEl || _dragEl === el) return;
+        e.preventDefault();
+        clearDragClasses();
+        const rect   = el.getBoundingClientRect();
+        const before = e.clientY < rect.top + rect.height / 2;
+        el.parentNode.insertBefore(_dragEl, before ? el : el.nextSibling);
+        saveState();
+      });
+    }
+
+    /* ────────────────────────────────
+       IMAGE CONTAINERS
+    ──────────────────────────────── */
+    let _imgTarget = null;
+
+    function addImageContainer(btn) {
+      const container = btn.closest('.column').querySelector('.column-content');
+      const emptyEl   = container.querySelector('.empty-state');
+      if (emptyEl) emptyEl.style.display = 'none';
+      const item = createImgItem();
+      container.appendChild(item);
+      openImgPicker(item);
+    }
+
+    function appendImage(container, src) {
+      const emptyEl = container.querySelector('.empty-state');
+      if (emptyEl) emptyEl.style.display = 'none';
+      const item = createImgItem();
+      if (src) {
+        item.innerHTML = `
+          <button class="img-item-delete" title="Remove image" onclick="deleteImage(this)">&#10005;</button>
+          <img src="${src}" title="Click to replace" onclick="openImgPicker(this.closest('.img-item'))" />
+        `;
+      }
+      container.appendChild(item);
+      return item;
+    }
+
+    function createImgItem() {
+      const item = document.createElement('div');
+      item.className = 'img-item';
+      item.innerHTML = `
+        <button class="img-item-delete" title="Remove image" onclick="deleteImage(this)">&#10005;</button>
+        <div class="img-item-placeholder" onclick="openImgPicker(this.closest('.img-item'))">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <span>Click to upload</span>
+        </div>
+      `;
+      makeDraggable(item);
+      return item;
+    }
+
+    function deleteImage(btn) {
+      const item      = btn.closest('.img-item');
+      const container = item.closest('.column-content');
+      item.remove();
+      checkEmpty(container);
+      saveState();
+    }
+
+    function openImgPicker(item) {
+      _imgTarget = item;
+      const fi = document.getElementById('file-input');
+      fi.value = '';
+      fi.click();
+    }
+
+    document.getElementById('file-input').addEventListener('change', function () {
+      if (!this.files[0] || !_imgTarget) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        _imgTarget.innerHTML = `
+          <button class="img-item-delete" title="Remove image" onclick="deleteImage(this)">&#10005;</button>
+          <img src="${e.target.result}" title="Click to replace" onclick="openImgPicker(this.closest('.img-item'))" />
+        `;
+        saveState();
+      };
+      reader.readAsDataURL(this.files[0]);
+    });
+
+    /* ────────────────────────────────
+       LOGIN
+    ──────────────────────────────── */
+    function showLoginModal() {
+      document.getElementById('login-modal').classList.add('show');
+      document.getElementById('login-user').value = '';
+      document.getElementById('login-pass').value = '';
+      document.getElementById('login-error').textContent = '';
+      setTimeout(() => document.getElementById('login-user').focus(), 80);
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.remove('show');
+    }
+
+    function handleLogin() {
+      const user = document.getElementById('login-user').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      if (user === 'Admin' && pass === 'XD_DAT') {
+        isAuthenticated = true;
+        closeLoginModal();
+        activateEditMode();
+      } else {
+        document.getElementById('login-error').textContent = 'Incorrect username or password.';
+      }
+    }
+
+    /* ────────────────────────────────
+       EDIT MODE
+    ──────────────────────────────── */
+    function toggleEditMode() {
+      if (!isEditMode) {
+        if (!isAuthenticated) { showLoginModal(); return; }
+        activateEditMode();
+      } else {
+        deactivateEditMode();
+      }
+    }
+
+    function activateEditMode() {
+      isEditMode = true;
+      document.body.classList.add('edit-mode');
+      document.querySelectorAll('[data-page-edit]').forEach(el => el.contentEditable = 'true');
+      document.querySelectorAll('.col-editable').forEach(el => el.contentEditable = 'true');
+      const btn = document.getElementById('edit-btn');
+      btn.innerHTML = '&#128065; Preview';
+      btn.className = 'btn btn-secondary';
+    }
+
+    function deactivateEditMode() {
+      isEditMode = false;
+      document.body.classList.remove('edit-mode');
+      document.querySelectorAll('[data-page-edit]').forEach(el => el.contentEditable = 'false');
+      document.querySelectorAll('.col-editable').forEach(el => el.contentEditable = 'false');
+      document.querySelectorAll('.icon-picker.open').forEach(p => p.classList.remove('open'));
+      const btn = document.getElementById('edit-btn');
+      btn.innerHTML = '&#9998; Edit';
+      btn.className = 'btn btn-primary';
+      if (document.activeElement) document.activeElement.blur();
+    }
+
+    /* ────────────────────────────────
+       INFO MODAL
+    ──────────────────────────────── */
+    function openInfoModal(btn) {
+      const stageName = btn.closest('.column-header').querySelector('.col-title').textContent.trim();
+      const def = STAGE_DEFINITIONS[stageName] || STAGE_DEFINITIONS['_default'];
+      document.getElementById('info-modal-title').textContent = stageName;
+      document.getElementById('info-modal-subtitle').textContent = def.subtitle;
+      document.getElementById('info-modal-body').textContent = def.body;
+      document.getElementById('info-modal-bullets').innerHTML = def.bullets.map(b => `<li>${escHtml(b)}</li>`).join('');
+      document.getElementById('info-modal').classList.add('show');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('info-modal').classList.remove('show');
+    }
+
+    /* ────────────────────────────────
+       RESPONSIVE COLUMN WIDTH
+    ──────────────────────────────── */
+    function refreshColWidth() {
+      const wrapper = document.querySelector('.journey-wrapper');
+      const cols    = document.querySelectorAll('#journey-grid .column');
+      if (!wrapper || !cols.length) return;
+      const avail  = wrapper.clientWidth;
+      const count  = cols.length;
+      const gaps   = (count - 1) * 18;
+      const colW   = Math.max(380, Math.floor((avail - gaps) / count));
+      document.documentElement.style.setProperty('--col-width', colW + 'px');
+    }
+
+    /* ────────────────────────────────
+       FLOW LINE
+    ──────────────────────────────── */
+    function refreshFlowLine() {
+      const cols = [...document.querySelectorAll('#journey-grid .column')];
+      const line = document.getElementById('flow-line');
+      line.innerHTML = '';
+
+      cols.forEach((col, i) => {
+        const accent   = col.style.getPropertyValue('--accent') || '#999';
+        const colName  = col.querySelector('.col-title').textContent.trim();
+
+        const dotWrap = document.createElement('div');
+        dotWrap.className = 'flow-dot-wrap';
+        dotWrap.title = colName;
+
+        const dot = document.createElement('div');
+        dot.className = 'flow-dot';
+        dot.style.background = accent;
+
+        const label = document.createElement('span');
+        label.className = 'flow-label';
+        label.textContent = colName;
+        label.style.color = accent;
+
+        dotWrap.appendChild(dot);
+        dotWrap.appendChild(label);
+        dotWrap.addEventListener('click', () => {
+          col.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+
+        line.appendChild(dotWrap);
+
+        if (i < cols.length - 1) {
+          const nextAccent = cols[i + 1].style.getPropertyValue('--accent') || '#999';
+          const seg = document.createElement('div');
+          seg.className = 'flow-seg';
+          seg.style.background = `linear-gradient(to right,${accent},${nextAccent})`;
+          line.appendChild(seg);
+        }
+      });
+    }
+
+    /* ────────────────────────────────
+       SAVE / LOAD  (localStorage)
+    ──────────────────────────────── */
+    let _saveTimer     = null;
+    let _saveHideTimer = null;
+
+    function debouncedSave() {
+      clearTimeout(_saveTimer);
+      _saveTimer = setTimeout(saveState, 600);
+    }
+
+    function saveState() {
+      const state = {
+        pageTitle:    document.querySelector('h1[data-page-edit]').textContent.trim(),
+        pageSubtitle: document.querySelector('p[data-page-edit]').textContent.trim(),
+        columns: [],
+      };
+
+      document.querySelectorAll('#journey-grid .column').forEach(col => {
+        const cd = {
+          name:     col.querySelector('.col-title').textContent.trim(),
+          stage:    col.querySelector('.stage-label').textContent.trim(),
+          colorIdx: parseInt(col.dataset.colorIdx) || 0,
+          items:    [],
+        };
+
+        const container = col.querySelector('.column-content');
+        [...container.children].forEach(el => {
+          if (el.classList.contains('card')) {
+            const iconBtn = el.querySelector('.card-icon-btn');
+            cd.items.push({
+              type:    'card',
+              heading: el.querySelector('.card-heading').value,
+              body:    el.querySelector('.card-body-text').value,
+              icon:    iconBtn ? iconBtn.textContent : '📝',
+            });
+          } else if (el.classList.contains('img-item')) {
+            const img = el.querySelector('img');
+            cd.items.push({ type: 'image', src: img ? img.src : null });
+          }
+        });
+
+        state.columns.push(cd);
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showSaveIndicator();
+        refreshFlowLine();
+      } catch (err) {
+        console.warn('Auto-save failed (storage full?):', err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+
+        const state = JSON.parse(raw);
+
+        if (state.pageTitle)
+          document.querySelector('h1[data-page-edit]').textContent = state.pageTitle;
+        if (state.pageSubtitle)
+          document.querySelector('p[data-page-edit]').textContent = state.pageSubtitle;
+
+        if (!state.columns || !state.columns.length) return false;
+
+        state.columns.forEach((cd, i) => {
+          const col       = buildColumn(cd.name, cd.stage, cd.colorIdx ?? i);
+          const container = col.querySelector('.column-content');
+
+          if (cd.items && cd.items.length) {
+            cd.items.forEach(item => {
+              if (item.type === 'card')  appendCard(container, item.heading || '', item.body || '', item.icon || '📝');
+              if (item.type === 'image') appendImage(container, item.src);
+            });
+          } else {
+            /* Backwards compatibility with old saves that had separate arrays */
+            (cd.cards  || []).forEach(c   => appendCard(container, c.heading, c.body, '📝'));
+            (cd.images || []).forEach(src => appendImage(container, src));
+          }
+        });
+
+        return true;
+      } catch (err) {
+        console.warn('Could not restore saved state:', err);
+        return false;
+      }
+    }
+
+    function resetAllData() {
+      if (!confirm('Reset all content and clear saved work?\nThis restores the default template and cannot be undone.')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function showSaveIndicator() {
+      const el = document.getElementById('save-indicator');
+      if (!el) return;
+      el.classList.add('show');
+      clearTimeout(_saveHideTimer);
+      _saveHideTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    /* ────────────────────────────────
+       UTILS
+    ──────────────────────────────── */
+    function escHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+  </script>
+
+</body>
+</html>

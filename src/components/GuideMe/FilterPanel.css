@@ -1,0 +1,198 @@
+/* ─────────────────────────────────────────
+   Filter Panel — Left side of Living Canvas
+───────────────────────────────────────── */
+
+.filter-panel {
+  width: 320px;
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--bg-panel);
+  border-right: 1px solid var(--color-gray-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-2) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.filter-panel::-webkit-scrollbar       { width: 4px; }
+.filter-panel::-webkit-scrollbar-track { background: transparent; }
+.filter-panel::-webkit-scrollbar-thumb { background: var(--color-gray-2); border-radius: 4px; }
+
+/* ── Section ── */
+.filter-panel__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.filter-panel__divider {
+  height: 1px;
+  background: var(--color-gray-2);
+}
+
+/* ── Headings ── */
+.filter-panel__heading {
+  font-family: var(--font-base);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.filter-panel__heading-hint {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.filter-panel__sub {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+/* ── Occasion Grid ── */
+.filter-panel__occasion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.filter-panel__occasion-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--color-gray-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  color: var(--text-secondary);
+}
+
+.filter-panel__occasion-card:hover {
+  border-color: var(--color-teal);
+  color: var(--text-primary);
+  background: var(--color-gray-3);
+}
+
+.filter-panel__occasion-card--active {
+  border-color: var(--color-teal);
+  background: rgba(60, 174, 163, 0.1);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--color-teal);
+}
+
+.filter-panel__occasion-emoji {
+  font-size: 1.4rem;
+}
+
+.filter-panel__occasion-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* ── Pills ── */
+.filter-panel__pill-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.filter-panel__pill-row--wrap {
+  flex-wrap: wrap;
+}
+
+.filter-panel__pill {
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--color-gray-2);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-family: var(--font-base);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.filter-panel__pill:hover {
+  border-color: var(--color-teal);
+  color: var(--text-primary);
+}
+
+.filter-panel__pill--active {
+  background: var(--color-navy);
+  border-color: var(--color-teal);
+  color: var(--text-primary);
+}
+
+/* Budget pills use yellow when active */
+.filter-panel__pill--budget-active {
+  background: rgba(246, 213, 92, 0.15);
+  border-color: var(--color-yellow);
+  color: var(--color-yellow);
+}
+
+/* ── Interest Tiles ── */
+.filter-panel__interests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+.filter-panel__interest-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-card);
+  border: 1px solid var(--color-gray-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.filter-panel__interest-tile:hover:not(:disabled) {
+  border-color: var(--color-teal);
+  color: var(--text-primary);
+}
+
+.filter-panel__interest-tile--selected {
+  border-color: var(--color-teal);
+  background: rgba(60, 174, 163, 0.12);
+  color: var(--text-primary);
+}
+
+/* Tiles dim when 3 are already selected */
+.filter-panel__interest-tile--dimmed {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transition: opacity var(--transition-smooth);
+}
+
+.filter-panel__interest-emoji {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.filter-panel__interest-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}

@@ -1,0 +1,28 @@
+/* ─────────────────────────────────────────
+   Gift Finder — Page wrapper
+───────────────────────────────────────── */
+
+.gift-finder {
+  min-height: 100vh;
+  width: 100%;                /* stretches the background full viewport width */
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-base);
+}
+
+.gift-finder__content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Placeholder for modes not yet built */
+.gf-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 64px);
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  font-style: italic;
+}
